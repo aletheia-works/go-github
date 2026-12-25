@@ -57,12 +57,11 @@ file.
 
 3. Any significant changes should almost always be accompanied by tests. The
    project already has good test coverage, so look at some of the existing tests
-   if you're unsure how to go about it. Coverage is [monitored by codecov.io][],
-   which flags pull requests that decrease test coverage. This doesn't
-   necessarily mean that PRs with decreased coverage won't be merged. Sometimes
-   a decrease in coverage makes sense, but if your PR is flagged, you should
-   either add tests to cover those lines or add a PR comment explaining the
-   untested lines.
+   if you're unsure how to go about it. The summary of
+   each `tests` workflow run shows the coverage of each module, and the run fails
+   if the coverage of the `github` package drops below the minimum in
+   `script/coverage.sh`. Sometimes it makes sense to leave lines untested, but if
+   you do, add a PR comment explaining why.
 
 4. Run `script/fmt.sh`, `script/test.sh` and `script/lint.sh` to format your code and
    check that it passes all tests and linters. `script/lint.sh` may also tell you
@@ -88,7 +87,6 @@ file.
 [forking]: https://help.github.com/articles/fork-a-repo
 [well-formed commit messages]: https://tbaggery.com/2008/04/19/a-note-about-git-commit-messages.html
 [pull request]: https://help.github.com/articles/creating-a-pull-request
-[monitored by codecov.io]: https://codecov.io/gh/google/go-github
 [REVIEWERS]: ./REVIEWERS
 
 ### Use proper commit messages and PR titles
@@ -787,6 +785,7 @@ that decision is recorded.
 The `script` directory has shell scripts that help with common development
 tasks:
 
+- `script/coverage.sh` prints the test coverage of each module, and fails if the coverage of the `github` package is too low. It reads the `coverage.txt` files that `script/test.sh -covermode atomic -coverprofile coverage.txt ./...` writes.
 - `script/fmt.sh` formats all Go code in the repository.
 - `script/generate.sh` runs code generators and `go mod tidy` on all modules, and keeps the `structfield` linter exceptions in `.golangci.yml` up to date. With `--check` it verifies all three without writing anything.
 - `script/lint.sh` runs linters, checks request body fields against the OpenAPI schemas, checks that `openapi_operations.yaml` has no stale entries, and checks generated files and linter exceptions are current.

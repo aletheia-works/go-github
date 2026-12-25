@@ -3,6 +3,7 @@
 *.test
 .*.local
 coverage.out
+coverage.txt
 /bin
 # intellij files
 .idea/
