@@ -571,6 +571,28 @@ func TestActionsPermissionsEnterprise_GetSelectedActionsURL(tt *testing.T) {
 	a.GetSelectedActionsURL()
 }
 
+func TestActionsPermissionsEnterprise_GetSelectedOrganizationsURL(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	a := &ActionsPermissionsEnterprise{SelectedOrganizationsURL: &zeroValue}
+	a.GetSelectedOrganizationsURL()
+	a = &ActionsPermissionsEnterprise{}
+	a.GetSelectedOrganizationsURL()
+	a = nil
+	a.GetSelectedOrganizationsURL()
+}
+
+func TestActionsPermissionsEnterprise_GetSHAPinningRequired(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	a := &ActionsPermissionsEnterprise{SHAPinningRequired: &zeroValue}
+	a.GetSHAPinningRequired()
+	a = &ActionsPermissionsEnterprise{}
+	a.GetSHAPinningRequired()
+	a = nil
+	a.GetSHAPinningRequired()
+}
+
 func TestActionsPermissionsRepository_GetAllowedActions(tt *testing.T) {
 	tt.Parallel()
 	var zeroValue string
@@ -8070,6 +8092,17 @@ func TestCodeSecurityConfiguration_GetDependabotDelegatedAlertDismissal(tt *test
 	c.GetDependabotDelegatedAlertDismissal()
 }
 
+func TestCodeSecurityConfiguration_GetDependabotReachability(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	c := &CodeSecurityConfiguration{DependabotReachability: &zeroValue}
+	c.GetDependabotReachability()
+	c = &CodeSecurityConfiguration{}
+	c.GetDependabotReachability()
+	c = nil
+	c.GetDependabotReachability()
+}
+
 func TestCodeSecurityConfiguration_GetDependabotSecurityUpdates(tt *testing.T) {
 	tt.Parallel()
 	var zeroValue string
@@ -8243,6 +8276,17 @@ func TestCodeSecurityConfiguration_GetSecretScanningGenericSecrets(tt *testing.T
 	c.GetSecretScanningGenericSecrets()
 	c = nil
 	c.GetSecretScanningGenericSecrets()
+}
+
+func TestCodeSecurityConfiguration_GetSecretScanningGenericSecretsPushProtection(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	c := &CodeSecurityConfiguration{SecretScanningGenericSecretsPushProtection: &zeroValue}
+	c.GetSecretScanningGenericSecretsPushProtection()
+	c = &CodeSecurityConfiguration{}
+	c.GetSecretScanningGenericSecretsPushProtection()
+	c = nil
+	c.GetSecretScanningGenericSecretsPushProtection()
 }
 
 func TestCodeSecurityConfiguration_GetSecretScanningNonProviderPatterns(tt *testing.T) {
@@ -9093,6 +9137,14 @@ func TestCombinedStatus_GetName(tt *testing.T) {
 	c.GetName()
 }
 
+func TestCombinedStatus_GetRepository(tt *testing.T) {
+	tt.Parallel()
+	c := &CombinedStatus{}
+	c.GetRepository()
+	c = nil
+	c.GetRepository()
+}
+
 func TestCombinedStatus_GetRepositoryURL(tt *testing.T) {
 	tt.Parallel()
 	var zeroValue string
@@ -9146,6 +9198,17 @@ func TestCombinedStatus_GetTotalCount(tt *testing.T) {
 	c.GetTotalCount()
 	c = nil
 	c.GetTotalCount()
+}
+
+func TestCombinedStatus_GetURL(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	c := &CombinedStatus{URL: &zeroValue}
+	c.GetURL()
+	c = &CombinedStatus{}
+	c.GetURL()
+	c = nil
+	c.GetURL()
 }
 
 func TestComment_GetBody(tt *testing.T) {
@@ -17075,6 +17138,52 @@ func TestCreateEvent_GetSender(tt *testing.T) {
 	c.GetSender()
 }
 
+func TestCreateFileRequest_GetAuthor(tt *testing.T) {
+	tt.Parallel()
+	c := &CreateFileRequest{}
+	c.GetAuthor()
+	c = nil
+	c.GetAuthor()
+}
+
+func TestCreateFileRequest_GetBranch(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	c := &CreateFileRequest{Branch: &zeroValue}
+	c.GetBranch()
+	c = &CreateFileRequest{}
+	c.GetBranch()
+	c = nil
+	c.GetBranch()
+}
+
+func TestCreateFileRequest_GetCommitter(tt *testing.T) {
+	tt.Parallel()
+	c := &CreateFileRequest{}
+	c.GetCommitter()
+	c = nil
+	c.GetCommitter()
+}
+
+func TestCreateFileRequest_GetContent(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []byte{}
+	c := &CreateFileRequest{Content: zeroValue}
+	c.GetContent()
+	c = &CreateFileRequest{}
+	c.GetContent()
+	c = nil
+	c.GetContent()
+}
+
+func TestCreateFileRequest_GetMessage(tt *testing.T) {
+	tt.Parallel()
+	c := &CreateFileRequest{}
+	c.GetMessage()
+	c = nil
+	c.GetMessage()
+}
+
 func TestCreateForkRequest_GetDefaultBranchOnly(tt *testing.T) {
 	tt.Parallel()
 	var zeroValue bool
@@ -18693,53 +18802,53 @@ func TestCreateTeamRequest_GetRepoNames(tt *testing.T) {
 	c.GetRepoNames()
 }
 
-func TestCreateUpdateEnvironment_GetCanAdminsBypass(tt *testing.T) {
+func TestCreateUpdateEnvironmentRequest_GetCanAdminsBypass(tt *testing.T) {
 	tt.Parallel()
 	var zeroValue bool
-	c := &CreateUpdateEnvironment{CanAdminsBypass: &zeroValue}
+	c := &CreateUpdateEnvironmentRequest{CanAdminsBypass: &zeroValue}
 	c.GetCanAdminsBypass()
-	c = &CreateUpdateEnvironment{}
+	c = &CreateUpdateEnvironmentRequest{}
 	c.GetCanAdminsBypass()
 	c = nil
 	c.GetCanAdminsBypass()
 }
 
-func TestCreateUpdateEnvironment_GetDeploymentBranchPolicy(tt *testing.T) {
+func TestCreateUpdateEnvironmentRequest_GetDeploymentBranchPolicy(tt *testing.T) {
 	tt.Parallel()
-	c := &CreateUpdateEnvironment{}
+	c := &CreateUpdateEnvironmentRequest{}
 	c.GetDeploymentBranchPolicy()
 	c = nil
 	c.GetDeploymentBranchPolicy()
 }
 
-func TestCreateUpdateEnvironment_GetPreventSelfReview(tt *testing.T) {
+func TestCreateUpdateEnvironmentRequest_GetPreventSelfReview(tt *testing.T) {
 	tt.Parallel()
 	var zeroValue bool
-	c := &CreateUpdateEnvironment{PreventSelfReview: &zeroValue}
+	c := &CreateUpdateEnvironmentRequest{PreventSelfReview: &zeroValue}
 	c.GetPreventSelfReview()
-	c = &CreateUpdateEnvironment{}
+	c = &CreateUpdateEnvironmentRequest{}
 	c.GetPreventSelfReview()
 	c = nil
 	c.GetPreventSelfReview()
 }
 
-func TestCreateUpdateEnvironment_GetReviewers(tt *testing.T) {
+func TestCreateUpdateEnvironmentRequest_GetReviewers(tt *testing.T) {
 	tt.Parallel()
 	zeroValue := []*EnvReviewers{}
-	c := &CreateUpdateEnvironment{Reviewers: zeroValue}
+	c := &CreateUpdateEnvironmentRequest{Reviewers: zeroValue}
 	c.GetReviewers()
-	c = &CreateUpdateEnvironment{}
+	c = &CreateUpdateEnvironmentRequest{}
 	c.GetReviewers()
 	c = nil
 	c.GetReviewers()
 }
 
-func TestCreateUpdateEnvironment_GetWaitTimer(tt *testing.T) {
+func TestCreateUpdateEnvironmentRequest_GetWaitTimer(tt *testing.T) {
 	tt.Parallel()
 	var zeroValue int
-	c := &CreateUpdateEnvironment{WaitTimer: &zeroValue}
+	c := &CreateUpdateEnvironmentRequest{WaitTimer: &zeroValue}
 	c.GetWaitTimer()
-	c = &CreateUpdateEnvironment{}
+	c = &CreateUpdateEnvironmentRequest{}
 	c.GetWaitTimer()
 	c = nil
 	c.GetWaitTimer()
@@ -19843,6 +19952,49 @@ func TestDeleteEvent_GetSender(tt *testing.T) {
 	d.GetSender()
 	d = nil
 	d.GetSender()
+}
+
+func TestDeleteFileRequest_GetAuthor(tt *testing.T) {
+	tt.Parallel()
+	d := &DeleteFileRequest{}
+	d.GetAuthor()
+	d = nil
+	d.GetAuthor()
+}
+
+func TestDeleteFileRequest_GetBranch(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	d := &DeleteFileRequest{Branch: &zeroValue}
+	d.GetBranch()
+	d = &DeleteFileRequest{}
+	d.GetBranch()
+	d = nil
+	d.GetBranch()
+}
+
+func TestDeleteFileRequest_GetCommitter(tt *testing.T) {
+	tt.Parallel()
+	d := &DeleteFileRequest{}
+	d.GetCommitter()
+	d = nil
+	d.GetCommitter()
+}
+
+func TestDeleteFileRequest_GetMessage(tt *testing.T) {
+	tt.Parallel()
+	d := &DeleteFileRequest{}
+	d.GetMessage()
+	d = nil
+	d.GetMessage()
+}
+
+func TestDeleteFileRequest_GetSHA(tt *testing.T) {
+	tt.Parallel()
+	d := &DeleteFileRequest{}
+	d.GetSHA()
+	d = nil
+	d.GetSHA()
 }
 
 func TestDependabotAlert_GetAssignees(tt *testing.T) {
@@ -22640,6 +22792,38 @@ func TestEditChange_GetName(tt *testing.T) {
 	e.GetName()
 }
 
+func TestEditChange_GetNewIssue(tt *testing.T) {
+	tt.Parallel()
+	e := &EditChange{}
+	e.GetNewIssue()
+	e = nil
+	e.GetNewIssue()
+}
+
+func TestEditChange_GetNewRepository(tt *testing.T) {
+	tt.Parallel()
+	e := &EditChange{}
+	e.GetNewRepository()
+	e = nil
+	e.GetNewRepository()
+}
+
+func TestEditChange_GetOldIssue(tt *testing.T) {
+	tt.Parallel()
+	e := &EditChange{}
+	e.GetOldIssue()
+	e = nil
+	e.GetOldIssue()
+}
+
+func TestEditChange_GetOldRepository(tt *testing.T) {
+	tt.Parallel()
+	e := &EditChange{}
+	e.GetOldRepository()
+	e = nil
+	e.GetOldRepository()
+}
+
 func TestEditChange_GetOwner(tt *testing.T) {
 	tt.Parallel()
 	e := &EditChange{}
@@ -22796,46 +22980,6 @@ func TestEditTopics_GetFrom(tt *testing.T) {
 	e.GetFrom()
 	e = nil
 	e.GetFrom()
-}
-
-func TestEncryptedSecret_GetEncryptedValue(tt *testing.T) {
-	tt.Parallel()
-	e := &EncryptedSecret{}
-	e.GetEncryptedValue()
-	e = nil
-	e.GetEncryptedValue()
-}
-
-func TestEncryptedSecret_GetKeyID(tt *testing.T) {
-	tt.Parallel()
-	e := &EncryptedSecret{}
-	e.GetKeyID()
-	e = nil
-	e.GetKeyID()
-}
-
-func TestEncryptedSecret_GetName(tt *testing.T) {
-	tt.Parallel()
-	e := &EncryptedSecret{}
-	e.GetName()
-	e = nil
-	e.GetName()
-}
-
-func TestEncryptedSecret_GetSelectedRepositoryIDs(tt *testing.T) {
-	tt.Parallel()
-	e := &EncryptedSecret{}
-	e.GetSelectedRepositoryIDs()
-	e = nil
-	e.GetSelectedRepositoryIDs()
-}
-
-func TestEncryptedSecret_GetVisibility(tt *testing.T) {
-	tt.Parallel()
-	e := &EncryptedSecret{}
-	e.GetVisibility()
-	e = nil
-	e.GetVisibility()
 }
 
 func TestEnterprise_GetAvatarURL(tt *testing.T) {
@@ -29272,6 +29416,14 @@ func TestInstallationRepositoriesEvent_GetRepositorySelection(tt *testing.T) {
 	i.GetRepositorySelection()
 }
 
+func TestInstallationRepositoriesEvent_GetRequester(tt *testing.T) {
+	tt.Parallel()
+	i := &InstallationRepositoriesEvent{}
+	i.GetRequester()
+	i = nil
+	i.GetRequester()
+}
+
 func TestInstallationRepositoriesEvent_GetSender(tt *testing.T) {
 	tt.Parallel()
 	i := &InstallationRepositoriesEvent{}
@@ -34410,6 +34562,14 @@ func TestMaxFileSizeRuleParameters_GetMaxFileSize(tt *testing.T) {
 	m.GetMaxFileSize()
 }
 
+func TestMemberChanges_GetOldPermission(tt *testing.T) {
+	tt.Parallel()
+	m := &MemberChanges{}
+	m.GetOldPermission()
+	m = nil
+	m.GetOldPermission()
+}
+
 func TestMemberChanges_GetPermission(tt *testing.T) {
 	tt.Parallel()
 	m := &MemberChanges{}
@@ -34424,6 +34584,14 @@ func TestMemberChanges_GetRoleName(tt *testing.T) {
 	m.GetRoleName()
 	m = nil
 	m.GetRoleName()
+}
+
+func TestMemberChangesOldPermission_GetFrom(tt *testing.T) {
+	tt.Parallel()
+	m := &MemberChangesOldPermission{}
+	m.GetFrom()
+	m = nil
+	m.GetFrom()
 }
 
 func TestMemberChangesPermission_GetFrom(tt *testing.T) {
@@ -43764,6 +43932,14 @@ func TestPullRequestEvent_GetLabel(tt *testing.T) {
 	p.GetLabel()
 }
 
+func TestPullRequestEvent_GetMilestone(tt *testing.T) {
+	tt.Parallel()
+	p := &PullRequestEvent{}
+	p.GetMilestone()
+	p = nil
+	p.GetMilestone()
+}
+
 func TestPullRequestEvent_GetNumber(tt *testing.T) {
 	tt.Parallel()
 	var zeroValue int
@@ -49187,66 +49363,6 @@ func TestRepositoryContent_GetURL(tt *testing.T) {
 	r.GetURL()
 	r = nil
 	r.GetURL()
-}
-
-func TestRepositoryContentFileOptions_GetAuthor(tt *testing.T) {
-	tt.Parallel()
-	r := &RepositoryContentFileOptions{}
-	r.GetAuthor()
-	r = nil
-	r.GetAuthor()
-}
-
-func TestRepositoryContentFileOptions_GetBranch(tt *testing.T) {
-	tt.Parallel()
-	var zeroValue string
-	r := &RepositoryContentFileOptions{Branch: &zeroValue}
-	r.GetBranch()
-	r = &RepositoryContentFileOptions{}
-	r.GetBranch()
-	r = nil
-	r.GetBranch()
-}
-
-func TestRepositoryContentFileOptions_GetCommitter(tt *testing.T) {
-	tt.Parallel()
-	r := &RepositoryContentFileOptions{}
-	r.GetCommitter()
-	r = nil
-	r.GetCommitter()
-}
-
-func TestRepositoryContentFileOptions_GetContent(tt *testing.T) {
-	tt.Parallel()
-	zeroValue := []byte{}
-	r := &RepositoryContentFileOptions{Content: zeroValue}
-	r.GetContent()
-	r = &RepositoryContentFileOptions{}
-	r.GetContent()
-	r = nil
-	r.GetContent()
-}
-
-func TestRepositoryContentFileOptions_GetMessage(tt *testing.T) {
-	tt.Parallel()
-	var zeroValue string
-	r := &RepositoryContentFileOptions{Message: &zeroValue}
-	r.GetMessage()
-	r = &RepositoryContentFileOptions{}
-	r.GetMessage()
-	r = nil
-	r.GetMessage()
-}
-
-func TestRepositoryContentFileOptions_GetSHA(tt *testing.T) {
-	tt.Parallel()
-	var zeroValue string
-	r := &RepositoryContentFileOptions{SHA: &zeroValue}
-	r.GetSHA()
-	r = &RepositoryContentFileOptions{}
-	r.GetSHA()
-	r = nil
-	r.GetSHA()
 }
 
 func TestRepositoryContentGetOptions_GetRef(tt *testing.T) {
@@ -54831,6 +54947,14 @@ func TestSecretScanningAlertEvent_GetAlert(tt *testing.T) {
 	s.GetAlert()
 }
 
+func TestSecretScanningAlertEvent_GetAssignee(tt *testing.T) {
+	tt.Parallel()
+	s := &SecretScanningAlertEvent{}
+	s.GetAssignee()
+	s = nil
+	s.GetAssignee()
+}
+
 func TestSecretScanningAlertEvent_GetEnterprise(tt *testing.T) {
 	tt.Parallel()
 	s := &SecretScanningAlertEvent{}
@@ -55835,6 +55959,36 @@ func TestSecretsScan_GetType(tt *testing.T) {
 	s.GetType()
 }
 
+func TestSecretUserRequest_GetEncryptedValue(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	s := &SecretUserRequest{EncryptedValue: &zeroValue}
+	s.GetEncryptedValue()
+	s = &SecretUserRequest{}
+	s.GetEncryptedValue()
+	s = nil
+	s.GetEncryptedValue()
+}
+
+func TestSecretUserRequest_GetKeyID(tt *testing.T) {
+	tt.Parallel()
+	s := &SecretUserRequest{}
+	s.GetKeyID()
+	s = nil
+	s.GetKeyID()
+}
+
+func TestSecretUserRequest_GetSelectedRepositoryIDs(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []int64{}
+	s := &SecretUserRequest{SelectedRepositoryIDs: zeroValue}
+	s.GetSelectedRepositoryIDs()
+	s = &SecretUserRequest{}
+	s.GetSelectedRepositoryIDs()
+	s = nil
+	s.GetSelectedRepositoryIDs()
+}
+
 func TestSecurityAdvisory_GetAuthor(tt *testing.T) {
 	tt.Parallel()
 	s := &SecurityAdvisory{}
@@ -56727,6 +56881,62 @@ func TestSplunkConfig_GetSSLVerify(tt *testing.T) {
 	s.GetSSLVerify()
 }
 
+func TestSponsorship_GetCreatedAt(tt *testing.T) {
+	tt.Parallel()
+	s := &Sponsorship{}
+	s.GetCreatedAt()
+	s = nil
+	s.GetCreatedAt()
+}
+
+func TestSponsorship_GetMaintainer(tt *testing.T) {
+	tt.Parallel()
+	s := &Sponsorship{}
+	s.GetMaintainer()
+	s = nil
+	s.GetMaintainer()
+}
+
+func TestSponsorship_GetNodeID(tt *testing.T) {
+	tt.Parallel()
+	s := &Sponsorship{}
+	s.GetNodeID()
+	s = nil
+	s.GetNodeID()
+}
+
+func TestSponsorship_GetPrivacyLevel(tt *testing.T) {
+	tt.Parallel()
+	s := &Sponsorship{}
+	s.GetPrivacyLevel()
+	s = nil
+	s.GetPrivacyLevel()
+}
+
+func TestSponsorship_GetSponsor(tt *testing.T) {
+	tt.Parallel()
+	s := &Sponsorship{}
+	s.GetSponsor()
+	s = nil
+	s.GetSponsor()
+}
+
+func TestSponsorship_GetSponsorable(tt *testing.T) {
+	tt.Parallel()
+	s := &Sponsorship{}
+	s.GetSponsorable()
+	s = nil
+	s.GetSponsorable()
+}
+
+func TestSponsorship_GetTier(tt *testing.T) {
+	tt.Parallel()
+	s := &Sponsorship{}
+	s.GetTier()
+	s = nil
+	s.GetTier()
+}
+
 func TestSponsorshipChanges_GetPrivacyLevel(tt *testing.T) {
 	tt.Parallel()
 	s := &SponsorshipChanges{}
@@ -56773,6 +56983,14 @@ func TestSponsorshipEvent_GetEffectiveDate(tt *testing.T) {
 	s.GetEffectiveDate()
 }
 
+func TestSponsorshipEvent_GetEnterprise(tt *testing.T) {
+	tt.Parallel()
+	s := &SponsorshipEvent{}
+	s.GetEnterprise()
+	s = nil
+	s.GetEnterprise()
+}
+
 func TestSponsorshipEvent_GetInstallation(tt *testing.T) {
 	tt.Parallel()
 	s := &SponsorshipEvent{}
@@ -56803,6 +57021,14 @@ func TestSponsorshipEvent_GetSender(tt *testing.T) {
 	s.GetSender()
 	s = nil
 	s.GetSender()
+}
+
+func TestSponsorshipEvent_GetSponsorship(tt *testing.T) {
+	tt.Parallel()
+	s := &SponsorshipEvent{}
+	s.GetSponsorship()
+	s = nil
+	s.GetSponsorship()
 }
 
 func TestSponsorshipPrivacyLevelChange_GetFrom(tt *testing.T) {
@@ -60289,6 +60515,60 @@ func TestUpdateEnterpriseRunnerGroupRequest_GetVisibility(tt *testing.T) {
 	u.GetVisibility()
 	u = nil
 	u.GetVisibility()
+}
+
+func TestUpdateFileRequest_GetAuthor(tt *testing.T) {
+	tt.Parallel()
+	u := &UpdateFileRequest{}
+	u.GetAuthor()
+	u = nil
+	u.GetAuthor()
+}
+
+func TestUpdateFileRequest_GetBranch(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	u := &UpdateFileRequest{Branch: &zeroValue}
+	u.GetBranch()
+	u = &UpdateFileRequest{}
+	u.GetBranch()
+	u = nil
+	u.GetBranch()
+}
+
+func TestUpdateFileRequest_GetCommitter(tt *testing.T) {
+	tt.Parallel()
+	u := &UpdateFileRequest{}
+	u.GetCommitter()
+	u = nil
+	u.GetCommitter()
+}
+
+func TestUpdateFileRequest_GetContent(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []byte{}
+	u := &UpdateFileRequest{Content: zeroValue}
+	u.GetContent()
+	u = &UpdateFileRequest{}
+	u.GetContent()
+	u = nil
+	u.GetContent()
+}
+
+func TestUpdateFileRequest_GetMessage(tt *testing.T) {
+	tt.Parallel()
+	u := &UpdateFileRequest{}
+	u.GetMessage()
+	u = nil
+	u.GetMessage()
+}
+
+func TestUpdateFileRequest_GetSHA(tt *testing.T) {
+	tt.Parallel()
+	u := &UpdateFileRequest{}
+	u.GetSHA()
+	u = nil
+	u.GetSHA()
 }
 
 func TestUpdateGistCommentRequest_GetBody(tt *testing.T) {

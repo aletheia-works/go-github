@@ -888,6 +888,25 @@ func TestParseWebHook_DiscussionActions(t *testing.T) {
 	}
 }
 
+func TestParseWebHook_MemberEditedOldPermission(t *testing.T) {
+	t.Parallel()
+	payload := `{"action":"edited","changes":{"old_permission":{"from":"write"}}}`
+
+	got, err := ParseWebHook("member", []byte(payload))
+	if err != nil {
+		t.Fatalf("ParseWebHook returned error: %v", err)
+	}
+	want := &MemberEvent{
+		Action: new("edited"),
+		Changes: &MemberChanges{
+			OldPermission: &MemberChangesOldPermission{From: "write"},
+		},
+	}
+	if !cmp.Equal(got, want) {
+		t.Errorf("ParseWebHook() diff (-got +want):\n%v", cmp.Diff(got, want))
+	}
+}
+
 func TestParseWebHook_OrganizationActions(t *testing.T) {
 	t.Parallel()
 	tests := []struct {
@@ -986,6 +1005,62 @@ func TestParseWebHook_DeploymentWorkflow(t *testing.T) {
 	}
 }
 
+func TestParseWebHook_PullRequestMilestone(t *testing.T) {
+	t.Parallel()
+	payload := `{"action":"demilestoned","number":1,"milestone":{"title":"v1.0"},"pull_request":{"milestone":null}}`
+
+	got, err := ParseWebHook("pull_request", []byte(payload))
+	if err != nil {
+		t.Fatalf("ParseWebHook returned error: %v", err)
+	}
+	want := &PullRequestEvent{
+		Action:      new("demilestoned"),
+		Number:      new(1),
+		Milestone:   &Milestone{Title: new("v1.0")},
+		PullRequest: &PullRequest{},
+	}
+	if !cmp.Equal(got, want) {
+		t.Errorf("ParseWebHook() diff (-got +want):\n%v", cmp.Diff(got, want))
+	}
+}
+
+func TestParseWebHook_SecretScanningAlertAssignee(t *testing.T) {
+	t.Parallel()
+	payload := `{"action":"unassigned","alert":{"number":1},"assignee":{"login":"octocat"}}`
+
+	got, err := ParseWebHook("secret_scanning_alert", []byte(payload))
+	if err != nil {
+		t.Fatalf("ParseWebHook returned error: %v", err)
+	}
+	want := &SecretScanningAlertEvent{
+		Action:   new("unassigned"),
+		Alert:    &SecretScanningAlert{Number: new(1)},
+		Assignee: &User{Login: new("octocat")},
+	}
+	if !cmp.Equal(got, want) {
+		t.Errorf("ParseWebHook() diff (-got +want):\n%v", cmp.Diff(got, want))
+	}
+}
+
+func TestParseWebHook_InstallationRepositoriesRequester(t *testing.T) {
+	t.Parallel()
+	payload := `{"action":"added","requester":{"login":"r"},"sender":{"login":"s"}}`
+
+	got, err := ParseWebHook("installation_repositories", []byte(payload))
+	if err != nil {
+		t.Fatalf("ParseWebHook returned error: %v", err)
+	}
+
+	want := &InstallationRepositoriesEvent{
+		Action:    new("added"),
+		Requester: &User{Login: new("r")},
+		Sender:    &User{Login: new("s")},
+	}
+	if diff := cmp.Diff(want, got); diff != "" {
+		t.Errorf("ParseWebHook mismatch (-want +got):\n%v", diff)
+	}
+}
+
 func TestParseWebHook_EditedChanges(t *testing.T) {
 	t.Parallel()
 	tests := []struct {
@@ -1044,13 +1119,105 @@ func TestParseWebHook_EditedChanges(t *testing.T) {
 	}
 }
 
-func TestParseWebHook_SponsorshipChanges(t *testing.T) {
+func TestParseWebHook_TransferredIssue(t *testing.T) {
+	t.Parallel()
+	tests := []struct {
+		name    string
+		payload string
+		want    *IssuesEvent
+	}{
+		{
+			name:    "transferred",
+			payload: `{"action":"transferred","changes":{"new_issue":{"number":4},"new_repository":{"full_name":"o/new"}}}`,
+			want: &IssuesEvent{
+				Action: new("transferred"),
+				Changes: &EditChange{
+					NewIssue:      &Issue{Number: new(4)},
+					NewRepository: &Repository{FullName: new("o/new")},
+				},
+			},
+		},
+		{
+			name:    "opened by a transfer",
+			payload: `{"action":"opened","changes":{"old_issue":{"number":1},"old_repository":{"full_name":"o/old"}}}`,
+			want: &IssuesEvent{
+				Action: new("opened"),
+				Changes: &EditChange{
+					OldIssue:      &Issue{Number: new(1)},
+					OldRepository: &Repository{FullName: new("o/old")},
+				},
+			},
+		},
+		{
+			name:    "opened by a transfer with a null old issue",
+			payload: `{"action":"opened","changes":{"old_issue":null,"old_repository":{"full_name":"o/old"}}}`,
+			want: &IssuesEvent{
+				Action:  new("opened"),
+				Changes: &EditChange{OldRepository: &Repository{FullName: new("o/old")}},
+			},
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			got, err := ParseWebHook("issues", []byte(tt.payload))
+			if err != nil {
+				t.Fatalf("ParseWebHook returned error: %v", err)
+			}
+			if !cmp.Equal(got, any(tt.want)) {
+				t.Errorf("ParseWebHook() diff (-got +want):\n%v", cmp.Diff(got, any(tt.want)))
+			}
+		})
+	}
+}
+
+func TestParseWebHook_Sponsorship(t *testing.T) {
 	t.Parallel()
 	tests := []struct {
 		name    string
 		payload string
 		want    *SponsorshipEvent
 	}{
+		{
+			name: "created",
+			payload: `{
+				"action": "created",
+				"sponsorship": {
+					"node_id": "MDExOlNwb25zb3JzaGlwMQ==",
+					"created_at": "2019-12-20T19:24:46+00:00",
+					"sponsorable": {"login": "octocat", "id": 5},
+					"maintainer": {"login": "hubot", "id": 3},
+					"sponsor": {"login": "monalisa", "id": 2},
+					"privacy_level": "public",
+					"tier": {
+						"node_id": "MDEyOlNwb25zb3JzVGllcjE=",
+						"monthly_price_in_cents": 500,
+						"name": "$5 a month"
+					}
+				},
+				"enterprise": {"id": 1, "slug": "e"},
+				"sender": {"login": "monalisa", "id": 2}
+			}`,
+			want: &SponsorshipEvent{
+				Action: new("created"),
+				Sponsorship: &Sponsorship{
+					NodeID:       "MDExOlNwb25zb3JzaGlwMQ==",
+					CreatedAt:    Timestamp{time.Date(2019, time.December, 20, 19, 24, 46, 0, time.UTC)},
+					Sponsorable:  &User{Login: new("octocat"), ID: new(int64(5))},
+					Maintainer:   &User{Login: new("hubot"), ID: new(int64(3))},
+					Sponsor:      &User{Login: new("monalisa"), ID: new(int64(2))},
+					PrivacyLevel: "public",
+					Tier: &SponsorshipTier{
+						NodeID:              new("MDEyOlNwb25zb3JzVGllcjE="),
+						MonthlyPriceInCents: new(500),
+						Name:                new("$5 a month"),
+					},
+				},
+				Enterprise: &Enterprise{ID: new(1), Slug: new("e")},
+				Sender:     &User{Login: new("monalisa"), ID: new(int64(2))},
+			},
+		},
 		{
 			name: "pending_tier_change",
 			payload: `{

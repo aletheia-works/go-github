@@ -60,11 +60,13 @@ func TestActionsPermissions_String(t *testing.T) {
 func TestActionsPermissionsEnterprise_String(t *testing.T) {
 	t.Parallel()
 	v := ActionsPermissionsEnterprise{
-		EnabledOrganizations: "",
-		AllowedActions:       new(""),
-		SelectedActionsURL:   new(""),
+		EnabledOrganizations:     "",
+		SelectedOrganizationsURL: new(""),
+		AllowedActions:           new(""),
+		SelectedActionsURL:       new(""),
+		SHAPinningRequired:       new(false),
 	}
-	want := `github.ActionsPermissionsEnterprise{EnabledOrganizations:"", AllowedActions:"", SelectedActionsURL:""}`
+	want := `github.ActionsPermissionsEnterprise{EnabledOrganizations:"", SelectedOrganizationsURL:"", AllowedActions:"", SelectedActionsURL:"", SHAPinningRequired:false}`
 	if got := v.String(); got != want {
 		t.Errorf("ActionsPermissionsEnterprise.String = %v, want %v", got, want)
 	}
@@ -373,10 +375,12 @@ func TestCombinedStatus_String(t *testing.T) {
 		Name:          new(""),
 		SHA:           new(""),
 		TotalCount:    new(0),
+		Repository:    &Repository{},
 		CommitURL:     new(""),
 		RepositoryURL: new(""),
+		URL:           new(""),
 	}
-	want := `github.CombinedStatus{State:"", Name:"", SHA:"", TotalCount:0, CommitURL:"", RepositoryURL:""}`
+	want := `github.CombinedStatus{State:"", Name:"", SHA:"", TotalCount:0, Repository:github.Repository{}, CommitURL:"", RepositoryURL:"", URL:""}`
 	if got := v.String(); got != want {
 		t.Errorf("CombinedStatus.String = %v, want %v", got, want)
 	}

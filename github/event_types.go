@@ -523,7 +523,7 @@ type GollumEvent struct {
 }
 
 // EditChange represents the changes when an issue, pull request, comment,
-// label, milestone, or repository has been edited.
+// label, milestone, or repository has been edited, or an issue has been transferred.
 type EditChange struct {
 	Title         *EditTitle         `json:"title,omitempty"`
 	Body          *EditBody          `json:"body,omitempty"`
@@ -537,6 +537,13 @@ type EditChange struct {
 	Color         *EditColor         `json:"color,omitempty"`
 	DueOn         *EditDueOn         `json:"due_on,omitempty"`
 	Homepage      *EditHomepage      `json:"homepage,omitempty"`
+	// NewIssue and NewRepository are only populated by the "transferred" action of issues.
+	NewIssue      *Issue      `json:"new_issue,omitempty"`
+	NewRepository *Repository `json:"new_repository,omitempty"`
+	// OldIssue and OldRepository are only populated by the "opened" action of an issue
+	// that was transferred from another repository.
+	OldIssue      *Issue      `json:"old_issue,omitempty"`
+	OldRepository *Repository `json:"old_repository,omitempty"`
 }
 
 // EditTitle represents a pull-request title change.
@@ -727,6 +734,7 @@ type InstallationRepositoriesEvent struct {
 	RepositorySelection *string       `json:"repository_selection,omitempty"`
 	Sender              *User         `json:"sender,omitempty"`
 	Installation        *Installation `json:"installation,omitempty"`
+	Requester           *User         `json:"requester,omitempty"`
 
 	// The following field is only present when the webhook is triggered on
 	// a repository belonging to an organization.
@@ -862,6 +870,11 @@ type MemberChangesPermission struct {
 	To   *string `json:"to,omitempty"`
 }
 
+// MemberChangesOldPermission represents a repository collaborator's previous permission.
+type MemberChangesOldPermission struct {
+	From string `json:"from"`
+}
+
 // MemberChangesRoleName represents changes to a repository collaborator's role.
 type MemberChangesRoleName struct {
 	From *string `json:"from,omitempty"`
@@ -872,6 +885,9 @@ type MemberChangesRoleName struct {
 type MemberChanges struct {
 	Permission *MemberChangesPermission `json:"permission,omitempty"`
 	RoleName   *MemberChangesRoleName   `json:"role_name,omitempty"`
+
+	// OldPermission is the previous permission if the action is "edited".
+	OldPermission *MemberChangesOldPermission `json:"old_permission,omitempty"`
 }
 
 // MemberEvent is triggered when a user's membership as a collaborator to a repository changes.
@@ -1275,8 +1291,9 @@ type PullRequestEvent struct {
 	Repo          *Repository   `json:"repository,omitempty"`
 	Sender        *User         `json:"sender,omitempty"`
 	Installation  *Installation `json:"installation,omitempty"`
-	Label         *Label        `json:"label,omitempty"`  // Populated in "labeled" event deliveries.
-	Reason        *string       `json:"reason,omitempty"` // Populated in "dequeued" event deliveries.
+	Label         *Label        `json:"label,omitempty"`     // Populated in "labeled" event deliveries.
+	Milestone     *Milestone    `json:"milestone,omitempty"` // Populated in "milestoned" and "demilestoned" event deliveries.
+	Reason        *string       `json:"reason,omitempty"`    // Populated in "dequeued" event deliveries.
 
 	// The following field is only present when the webhook is triggered on
 	// a repository belonging to an organization.
@@ -1762,11 +1779,16 @@ type RepositoryVulnerabilityAlert struct {
 //
 // GitHub API docs: https://docs.github.com/developers/webhooks-and-events/webhooks/webhook-events-and-payloads#secret_scanning_alert
 type SecretScanningAlertEvent struct {
-	// Action is the action that was performed. Possible values are: "created", "resolved", or "reopened".
+	// Action is the action that was performed. Possible values are: "assigned", "created", "metadata_created",
+	// "metadata_removed", "publicly_leaked", "reopened", "resolved", "unassigned", or "validated".
 	Action *string `json:"action,omitempty"`
 
 	// Alert is the secret scanning alert involved in the event.
 	Alert *SecretScanningAlert `json:"alert,omitempty"`
+
+	// Assignee is the user that was assigned or unassigned. It is only
+	// populated by the "assigned" and "unassigned" actions.
+	Assignee *User `json:"assignee,omitempty"`
 
 	// Only populated by the "resolved" and "reopen" actions
 	Sender *User `json:"sender,omitempty"`
@@ -2097,10 +2119,23 @@ type SponsorshipEvent struct {
 	Action        *string             `json:"action,omitempty"`
 	EffectiveDate *string             `json:"effective_date,omitempty"`
 	Changes       *SponsorshipChanges `json:"changes,omitempty"`
+	Sponsorship   *Sponsorship        `json:"sponsorship"`
+	Enterprise    *Enterprise         `json:"enterprise,omitempty"`
 	Repository    *Repository         `json:"repository,omitempty"`
 	Organization  *Organization       `json:"organization,omitempty"`
 	Sender        *User               `json:"sender,omitempty"`
 	Installation  *Installation       `json:"installation,omitempty"`
+}
+
+// Sponsorship represents a sponsorship between a sponsor and a sponsored account.
+type Sponsorship struct {
+	NodeID       string           `json:"node_id"`
+	CreatedAt    Timestamp        `json:"created_at"`
+	Sponsorable  *User            `json:"sponsorable,omitempty"`
+	Maintainer   *User            `json:"maintainer,omitempty"`
+	Sponsor      *User            `json:"sponsor,omitempty"`
+	PrivacyLevel string           `json:"privacy_level"`
+	Tier         *SponsorshipTier `json:"tier"`
 }
 
 // SponsorshipChanges represents changes made to the sponsorship.
