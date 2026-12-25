@@ -21,7 +21,6 @@ jobs:
   test:
     permissions:
       contents: read
-      id-token: write
     defaults:
       run:
         shell: bash
@@ -35,10 +34,10 @@ jobs:
           - go-version: stable
             platform: windows-latest
 
-          # only update test coverage stats with the most recent go version on linux
+          # only report test coverage with the most recent go version on linux
           - go-version: stable
             platform: ubuntu-latest
-            update-coverage: true
+            report-coverage: true
     runs-on: ${{ matrix.platform }}
 
     steps:
@@ -52,7 +51,7 @@ jobs:
 
       - name: Run go test
         run: |
-          if [ -n "${{ matrix.update-coverage }}" ]; then
+          if [ -n "${{ matrix.report-coverage }}" ]; then
             script/test.sh -race -covermode atomic -coverprofile coverage.txt ./...
             exit
           fi
@@ -62,8 +61,6 @@ jobs:
         # don't actually run tests since they hit live GitHub API
         run: go test -v -tags=integration -run=^$ ./test/integration
 
-      - name: Upload coverage to Codecov
-        if: ${{ matrix.update-coverage }}
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          use_oidc: true
+      - name: Report coverage
+        if: ${{ matrix.report-coverage }}
+        run: script/coverage.sh | tee -a "$GITHUB_STEP_SUMMARY"
