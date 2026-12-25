@@ -3,17 +3,11 @@
 We'd love to accept your patches and contributions to this project.
 There are just a few small guidelines you need to follow.
 
-## Contributor License Agreement
+## License of contributions
 
-Contributions to any Google project must be accompanied by a Contributor
-License Agreement. This is not a copyright **assignment**, it simply gives
-Google permission to use and redistribute your contributions as part of the
-project. Head over to <https://cla.developers.google.com/> to see your current
-agreements on file or to sign a new one.
-
-You generally only need to submit a CLA once, so if you've already submitted one
-(even if it was for a different project), you probably don't need to do it
-again.
+You don't need to sign a Contributor License Agreement (CLA). By submitting a
+contribution, you agree that it is distributed under this project's
+[LICENSE](./LICENSE).
 
 ## Reporting issues
 
@@ -24,8 +18,12 @@ your operating system, Go version, and anything else that might be relevant to
 the bug. For feature requests, please explain what you're trying to do, and
 how the requested feature would help you do that.
 
-Security related bugs can either be reported in the issue tracker, or if they
-are more sensitive, emailed to <opensource@google.com>.
+Please do not report security vulnerabilities in the issue tracker. Instead,
+follow the [security policy][] and use "Report a vulnerability" in the
+[Security tab][] to report them privately.
+
+[security policy]: https://github.com/aletheia-works/.github/blob/main/SECURITY.md
+[Security tab]: https://github.com/aletheia-works/go-github/security
 
 ## Reviewing PRs
 
@@ -88,7 +86,7 @@ file.
 [forking]: https://help.github.com/articles/fork-a-repo
 [well-formed commit messages]: https://tbaggery.com/2008/04/19/a-note-about-git-commit-messages.html
 [pull request]: https://help.github.com/articles/creating-a-pull-request
-[monitored by codecov.io]: https://codecov.io/gh/google/go-github
+[monitored by codecov.io]: https://codecov.io/gh/aletheia-works/go-github
 [REVIEWERS]: ./REVIEWERS
 
 ### Use proper commit messages and PR titles
@@ -162,12 +160,6 @@ AI/LLM tool helped with code, tests, or prose, briefly disclose what it did in
 the PR description. Review the rendered diff and description yourself before
 requesting review, remove irrelevant generated changes, and keep review
 comments specific and actionable.
-
-Do not add AI agents or other bots as commit co-authors (for example, with a
-`Co-authored-by:` trailer). Every commit author and co-author must have signed
-Google's [CLA][], which a bot cannot do, so the CLA check will fail.
-
-[CLA]: https://cla.developers.google.com/
 
 ## Code Guidelines
 
@@ -798,11 +790,6 @@ tasks:
 ## Maintainer's Guide
 
 (These notes are mostly only for people merging in pull requests.)
-
-**Verify CLAs.** CLAs must be on file for the pull request submitter and commit
-author(s). Google's CLA verification system should handle this automatically
-and will set commit statuses as appropriate. If there's ever any question about
-a pull request, ask [willnorris](https://github.com/willnorris).
 
 **Always try to maintain a clean, linear git history.** With very few
 exceptions, running `git log` should not show a bunch of branching and merging.
