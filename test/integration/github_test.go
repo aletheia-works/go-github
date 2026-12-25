@@ -17,7 +17,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/google/go-github/v94/github"
+	"github.com/aletheia-works/go-github/v94/github"
 )
 
 // client is a github.Client with the default http.Client. It is authorized if auth is true.

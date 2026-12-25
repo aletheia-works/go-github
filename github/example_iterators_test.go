@@ -10,7 +10,7 @@ import (
 	"fmt"
 	"log"
 
-	"github.com/google/go-github/v94/github"
+	"github.com/aletheia-works/go-github/v94/github"
 )
 
 func ExampleRepositoriesService_ListByUserIter() {

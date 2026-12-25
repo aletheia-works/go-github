@@ -1,4 +1,4 @@
-module github.com/google/go-github/v94
+module github.com/aletheia-works/go-github/v94
 
 go 1.26.0
 

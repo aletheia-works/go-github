@@ -1,4 +1,4 @@
-module github.com/google/go-github/v94/tools/structfield
+module github.com/aletheia-works/go-github/v94/tools/structfield
 
 go 1.26.0
 

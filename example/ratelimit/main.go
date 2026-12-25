@@ -14,11 +14,11 @@ import (
 	"fmt"
 	"log"
 
+	"github.com/aletheia-works/go-github/v94/github"
 	"github.com/gofri/go-github-pagination/githubpagination"
 	"github.com/gofri/go-github-ratelimit/v2/github_ratelimit"
 	"github.com/gofri/go-github-ratelimit/v2/github_ratelimit/github_primary_ratelimit"
 	"github.com/gofri/go-github-ratelimit/v2/github_ratelimit/github_secondary_ratelimit"
-	"github.com/google/go-github/v94/github"
 )
 
 func main() {

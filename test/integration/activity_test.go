@@ -11,7 +11,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/google/go-github/v94/github"
+	"github.com/aletheia-works/go-github/v94/github"
 )
 
 // createActivityTestRepository creates a repository owned by the authenticated

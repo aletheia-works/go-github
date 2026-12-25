@@ -25,8 +25,8 @@ import (
 	"slices"
 	"strings"
 
+	"github.com/aletheia-works/go-github/v94/tools/structfield"
 	"github.com/golangci/plugin-module-register/register"
-	"github.com/google/go-github/v94/tools/structfield"
 	"go.yaml.in/yaml/v3"
 	"golang.org/x/tools/go/analysis"
 	"golang.org/x/tools/go/analysis/checker"

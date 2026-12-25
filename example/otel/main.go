@@ -13,8 +13,8 @@ import (
 	"log"
 	"net/http"
 
-	"github.com/google/go-github/otel/v94"
-	"github.com/google/go-github/v94/github"
+	"github.com/aletheia-works/go-github/otel/v94"
+	"github.com/aletheia-works/go-github/v94/github"
 	"go.opentelemetry.io/otel/exporters/stdout/stdouttrace"
 	"go.opentelemetry.io/otel/sdk/trace"
 )

@@ -20,8 +20,8 @@ import (
 	"net/http"
 	"os"
 
+	"github.com/aletheia-works/go-github/v94/github"
 	"github.com/golang/snappy"
-	"github.com/google/go-github/v94/github"
 	"github.com/sigstore/sigstore-go/pkg/bundle"
 	"github.com/sigstore/sigstore-go/pkg/root"
 	"github.com/sigstore/sigstore-go/pkg/verify"
