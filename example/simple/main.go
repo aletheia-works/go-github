@@ -13,7 +13,7 @@ import (
 	"fmt"
 	"log"
 
-	"github.com/google/go-github/v94/github"
+	"github.com/aletheia-works/go-github/v94/github"
 )
 
 // Fetch all the public organizations' membership of a user.

@@ -38,7 +38,7 @@ import (
 	"log"
 	"os"
 
-	"github.com/google/go-github/v94/github"
+	"github.com/aletheia-works/go-github/v94/github"
 	"golang.org/x/crypto/nacl/box"
 )
 

@@ -1,9 +1,9 @@
-module github.com/google/go-github/otel/v94
+module github.com/aletheia-works/go-github/otel/v94
 
 go 1.26.0
 
 require (
-	github.com/google/go-github/v94 v94.0.0
+	github.com/aletheia-works/go-github/v94 v94.0.0
 	go.opentelemetry.io/otel v1.48.0
 	go.opentelemetry.io/otel/metric v1.48.0
 	go.opentelemetry.io/otel/sdk v1.48.0
@@ -22,4 +22,4 @@ require (
 	golang.org/x/sys v0.50.0 // indirect
 )
 
-replace github.com/google/go-github/v94 => ../
+replace github.com/aletheia-works/go-github/v94 => ../

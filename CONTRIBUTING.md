@@ -18,7 +18,7 @@ again.
 ## Reporting issues
 
 Bugs, feature requests, and development-related questions should be directed to
-our [GitHub issue tracker](https://github.com/google/go-github/issues). If
+our [GitHub issue tracker](https://github.com/aletheia-works/go-github/issues). If
 reporting a bug, please try and provide as much context as possible such as
 your operating system, Go version, and anything else that might be relevant to
 the bug. For feature requests, please explain what you're trying to do, and
@@ -235,7 +235,7 @@ Test files follow the pattern `{service}_{api}_test.go`.
 These services map directly to how the [GitHub API documentation][] is
 organized, so use that as your guide for where to put new methods.
 
-For example, methods defined at <https://docs.github.com/en/rest/webhooks/repos> live in [repos_hooks.go](https://github.com/google/go-github/blob/master/github/repos_hooks.go).
+For example, methods defined at <https://docs.github.com/en/rest/webhooks/repos> live in [repos_hooks.go](https://github.com/aletheia-works/go-github/blob/master/github/repos_hooks.go).
 
 [GitHub API documentation]: https://docs.github.com/en/rest
 

@@ -18,7 +18,7 @@ import (
 	"strings"
 
 	"github.com/PuerkitoBio/goquery"
-	"github.com/google/go-github/v94/github"
+	"github.com/aletheia-works/go-github/v94/github"
 )
 
 // AppRestrictionsEnabled returns whether the specified organization has

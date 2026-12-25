@@ -8,7 +8,7 @@ Package github provides a client for using the GitHub API.
 
 Usage:
 
-	import "github.com/google/go-github/v94/github"
+	import "github.com/aletheia-works/go-github/v94/github"
 
 Construct a new GitHub client using [NewClient], then use the various services on the client to
 access different parts of the GitHub API. For example:
@@ -41,7 +41,7 @@ pass cancellation signals and deadlines to various services of the client for
 handling a request. In case there is no context available, then [context.Background]
 can be used as a starting point.
 
-For more sample code snippets, head over to the https://github.com/google/go-github/tree/master/example directory.
+For more sample code snippets, head over to the https://github.com/aletheia-works/go-github/tree/master/example directory.
 
 # Authentication
 

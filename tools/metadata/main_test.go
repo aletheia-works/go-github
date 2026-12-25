@@ -21,9 +21,9 @@ import (
 	"testing"
 
 	"github.com/alecthomas/kong"
+	"github.com/aletheia-works/go-github/v94/github"
 	"github.com/getkin/kin-openapi/openapi3"
 	"github.com/google/go-cmp/cmp"
-	"github.com/google/go-github/v94/github"
 )
 
 func TestUpdateGo(t *testing.T) {

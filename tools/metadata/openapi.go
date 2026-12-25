@@ -15,8 +15,8 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/aletheia-works/go-github/v94/github"
 	"github.com/getkin/kin-openapi/openapi3"
-	"github.com/google/go-github/v94/github"
 	"golang.org/x/sync/errgroup"
 )
 
